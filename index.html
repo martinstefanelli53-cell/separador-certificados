@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Separador de certificados de retención</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--fg:#1c2430;--mut:#647084;--line:#dde1e8;--acc:#1f5fbf;--ok:#1a7f4b;--warn:#9a6200;--err:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#11151b;--card:#1a2029;--fg:#e6e9ee;--mut:#98a3b3;--line:#2d3541;--acc:#5b93e8;--ok:#55c58a;--warn:#e0a84a;--err:#f2827a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:32px 20px}
+h1{font-size:24px;margin:0 0 4px}
+p{color:var(--mut);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.drop{display:block;background:var(--card);border:2px dashed var(--line);border-radius:12px;padding:24px;text-align:center;cursor:pointer}
+.drop.over,.drop:focus-within{border-color:var(--acc)}
+.drop.full{border-style:solid;border-color:var(--ok)}
+.drop b{display:block}
+.drop span{color:var(--mut);font-size:13px;word-break:break-all}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}
+button,.dl{font:inherit;font-weight:600;border:0;border-radius:8px;padding:11px 20px;background:var(--acc);color:#fff;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.45;cursor:default}
+.dl{background:var(--ok)}
+[hidden]{display:none!important}
+#status{color:var(--mut)}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.OK{color:var(--ok);font-weight:600}.SALTEADO{color:var(--warn);font-weight:600}.ERROR{color:var(--err);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Separador de certificados de retención</h1>
+<p>Subí el PDF con todos los certificados y el Excel guía. Todo se procesa en tu navegador: los archivos no se envían a ningún servidor.</p>
+<div class="grid">
+  <label class="drop" id="dPdf"><b>1. PDF de certificados</b><span>Arrastralo acá o hacé clic</span><input type="file" id="fPdf" accept=".pdf"></label>
+  <label class="drop" id="dXls"><b>2. Excel (hoja "Base")</b><span>NOMBRE · CUIT · FACTURA · OBSERVACIONES</span><input type="file" id="fXls" accept=".xlsx,.xlsm"></label>
+</div>
+<div class="row">
+  <button id="go" disabled>Generar ZIP</button>
+  <a class="dl" id="dl" hidden>Descargar ZIP</a>
+  <span id="status" role="status"></span>
+</div>
+<div class="wrap" id="wrap" hidden><table><thead><tr><th>Fila</th><th>Factura</th><th>Proveedor</th><th>Resultado</th><th>Detalle</th></tr></thead><tbody id="tb"></tbody></table></div>
+</main>
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/pdf.worker.min.js"></script>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/exceljs.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
